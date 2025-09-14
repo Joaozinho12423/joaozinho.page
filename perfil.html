@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil do Usuário</title>
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="icon" href="imagens/favicon.png" type="image/png">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    
+    <!-- Inicialização do Firebase -->
+    <script>
+        // Configuração do Firebase (deve ser a mesma do cadastro.html)
+        const firebaseConfig = {
+            apiKey: "AIzaSyAcfDrhIqWqXtd44j3uZ0yiiqBEmZ7aW2s",
+            authDomain: "atividade-9a9b8.firebaseapp.com",
+            projectId: "atividade-9a9b8",
+            storageBucket: "atividade-9a9b8.appspot.com",
+            messagingSenderId: "919835195659",
+            appId: "1:919835195659:web:4abc76b8b651aad9f48a0e"
+        };
+        
+        // Initialize Firebase
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+            console.log("Firebase inicializado com sucesso!");
+        } else {
+            firebase.app(); // Já está inicializado
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Meu Perfil</h1>
+            <button id="logoutBtn" class="btn-logout">Sair</button>
+        </header>
+        
+        <main class="profile-content">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="avatar">
+                        <img id="userAvatar" src="imagens/avatar-placeholder.png" alt="Avatar do usuário">
+                    </div>
+                    <h2 id="userName">Carregando...</h2>
+                    <p id="userEmail">Carregando...</p>
+                </div>
+                
+                <div class="profile-details">
+                    <h3>Informações da Conta</h3>
+                    <div class="detail-item">
+                        <span class="label">Nome:</span>
+                        <span id="userFullName" class="value">Carregando...</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Data de cadastro:</span>
+                        <span id="userSince" class="value">Carregando...</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Último login:</span>
+                        <span id="lastLogin" class="value">Carregando...</span>
+                    </div>
+                </div>
+                
+                <div class="profile-actions">
+                    <button id="backToAppBtn" class="btn-primary">Voltar ao App</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/perfil.js"></script>
+</body>
+</html>
